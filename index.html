@@ -304,6 +304,30 @@
     .store{ justify-content:flex-start; }
     .store .soon{ margin-inline-start:auto; }
   }
+
+  /* About (academy profile) */
+  .about-grid{ display:grid; grid-template-columns:1.05fr 1fr; gap:48px; align-items:center; }
+  .about-photo{ border-radius:var(--r); overflow:hidden; border:1px solid var(--line); aspect-ratio:3/2; }
+  .about-photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .about-copy .lead{ margin-top:14px; }
+  .pillars{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:44px; }
+  .pillar{ background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:28px; }
+  .pillar .ic{ width:48px; height:48px; border-radius:14px; background:var(--teal-dim); border:1px solid rgba(79,214,198,0.3); display:flex; align-items:center; justify-content:center; }
+  .pillar h3{ font-size:20px; font-weight:800; margin-top:16px; }
+  .pillar p{ color:var(--ink-2); font-size:15px; margin-top:8px; line-height:1.8; }
+  @media(max-width:900px){ .about-grid{ grid-template-columns:1fr; gap:28px; } .pillars{ grid-template-columns:1fr; } }
+  /* Franchise */
+  .franchise{ position:relative; overflow:hidden; border:1px solid rgba(79,214,198,0.35); border-radius:var(--r); padding:48px; background:linear-gradient(155deg,rgba(79,214,198,0.10),var(--surface) 60%); }
+  .franchise .fr-grid{ display:grid; grid-template-columns:1.15fr 1fr; gap:44px; align-items:start; }
+  .franchise .fr-price{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:24px; }
+  .franchise .fr-kpi{ background:var(--surface-2); border:1px solid var(--line); border-radius:var(--r-sm); padding:16px 14px; min-width:0; text-align:center; }
+  .franchise .fr-kpi b{ display:block; font-family:'Tajawal'; font-size:clamp(22px,2.6vw,30px); font-weight:800; color:var(--teal); }
+  .franchise .fr-kpi span{ font-size:13px; color:var(--ink-2); }
+  .franchise ul{ display:grid; gap:14px; }
+  .franchise li{ display:flex; gap:10px; align-items:flex-start; font-size:15.5px; color:var(--ink); line-height:1.7; }
+  .franchise li svg{ width:20px; height:20px; flex:none; margin-top:4px; stroke:var(--teal); fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+  .franchise .btn{ margin-top:28px; }
+  @media(max-width:900px){ .franchise{ padding:30px 22px; } .franchise .fr-grid{ grid-template-columns:1fr; gap:26px; } }
 </style>
 </head>
 <body>
@@ -313,9 +337,11 @@
   <div class="wrap nav-inner">
     <a class="brand" href="#top"><img src="./assets/crest.png" alt="Golden Talent"><b>Golden Talent</b></a>
     <nav class="nav-links" id="navLinks">
+      <a href="#about" data-ar="من نحن" data-en="About">من نحن</a>
       <a href="#why" data-ar="لماذا نحن" data-en="Why us">لماذا نحن</a>
       <a href="#app" data-ar="التطبيق" data-en="The app">التطبيق</a>
       <a href="#packages" data-ar="الباقات" data-en="Packages">الباقات</a>
+      <a href="#franchise" data-ar="الرخصة" data-en="Franchise">الرخصة</a>
       <a href="#contact" data-ar="ابدأ" data-en="Start">ابدأ</a>
     </nav>
     <div class="nav-right">
@@ -332,9 +358,9 @@
     <div class="bg"></div><div class="scrim"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <span class="chip"><span class="dot"></span><span data-ar="أكاديمية كرة قدم · جدة" data-en="Football academy · Jeddah">أكاديمية كرة قدم · جدة</span></span>
+        <span class="chip"><span class="dot"></span><span data-ar="أكاديمية كرة قدم للبالغين · جدة" data-en="Adult football academy · Jeddah">أكاديمية كرة قدم للبالغين · جدة</span></span>
         <h1 class="display"><span data-ar="تمرّن. تطوّر." data-en="Train. Improve.">تمرّن. تطوّر.</span><br><span class="accent" data-ar="تصدّر الملعب." data-en="Own the pitch.">تصدّر الملعب.</span></h1>
-        <p class="lead" data-ar="أكاديمية Golden Talent لكرة القدم في جدة. تدريب احترافي على يد مدرّبين معتمدين، واستقطاب لمختلف الأعمار والمستويات، بأجواء كروية حقيقية." data-en="Golden Talent Football Academy in Jeddah. Professional training with certified coaches, open to all ages and levels, in a real football atmosphere.">أكاديمية Golden Talent لكرة القدم في جدة. تدريب احترافي على يد مدرّبين معتمدين، واستقطاب لمختلف الأعمار والمستويات، بأجواء كروية حقيقية.</p>
+        <p class="lead" data-ar="تجربة فريدة من نوعها للاعبي كرة القدم فوق 25 سنة في جدة. تدريب احترافي على يد مدرّبين معتمدين، ببرامج مصممة لاحتياجاتك، ومجموعات تناسب مستواك." data-en="A one-of-a-kind experience for footballers over 25 in Jeddah. Professional training with certified coaches, programmes built around your needs, and groups that match your level.">تجربة فريدة من نوعها للاعبي كرة القدم فوق 25 سنة في جدة. تدريب احترافي على يد مدرّبين معتمدين، ببرامج مصممة لاحتياجاتك، ومجموعات تناسب مستواك.</p>
         <div class="cta">
           <a class="btn btn-primary" href="#app" data-ar="سجّل الآن" data-en="Sign up now">سجّل الآن</a>
           <a class="btn btn-ghost" href="#packages" data-ar="تصفّح الباقات" data-en="See packages">تصفّح الباقات</a>
@@ -355,9 +381,41 @@
   <section class="band">
     <div class="wrap band-grid">
       <div class="s"><b dir="ltr">25<span class="u">–65</span></b><span data-ar="سنة · مجموعات منسجمة ومستويات مبهرة" data-en="Years old · well-matched groups, impressive levels">سنة · مجموعات منسجمة ومستويات مبهرة</span></div>
-      <div class="s"><b><span class="u" style="font-size:0.55em;display:inline;margin:0;color:var(--teal)" data-ar="حتى " data-en="Up to ">حتى </span>6</b><span data-ar="حصص إضافية (تطبق شروط الباقات)" data-en="bonus sessions (package terms apply)">حصص إضافية (تطبق شروط الباقات)</span></div>
+      <div class="s"><b>2</b><span data-ar="فرعان في جدة · السلامة وأبحر الشمالية" data-en="Branches in Jeddah · Al Salamah & North Obhur">فرعان في جدة · السلامة وأبحر الشمالية</span></div>
       <div class="s"><b>6</b><span data-ar="أيام تجميد متاحة (حسب الباقة)" data-en="Freeze days (depends on package)">أيام تجميد متاحة (حسب الباقة)</span></div>
       <div class="s"><b>60<span class="u" style="font-size:0.55em" data-ar=" ريال" data-en=" SAR"> ريال</span></b><span data-ar="حصة يومية بلا التزام" data-en="Day pass, no commitment">حصة يومية بلا التزام</span></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="sec" id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <span class="eyebrow" data-ar="من نحن" data-en="About us">من نحن</span>
+          <h2 class="display" data-ar="أكاديمية Golden Talent" data-en="Golden Talent Academy">أكاديمية Golden Talent</h2>
+          <p class="lead" data-ar="في أكاديمية Golden Talent نقدّم تجربة فريدة من نوعها للاعبي كرة القدم فوق 25 سنة، من خلال برامج تدريبية مصممة خصيصاً لتناسب احتياجاتهم." data-en="At Golden Talent Academy we offer a one-of-a-kind experience for footballers over 25, through training programmes designed around their needs.">في أكاديمية Golden Talent نقدّم تجربة فريدة من نوعها للاعبي كرة القدم فوق 25 سنة، من خلال برامج تدريبية مصممة خصيصاً لتناسب احتياجاتهم.</p>
+          <p class="lead" data-ar="مدرّبون معتمدون من وزارة الرياضة، وفرعان في جدة، واشتراك واحد تستخدم رصيده في أي فرع." data-en="Coaches accredited by the Ministry of Sport, two branches in Jeddah, and one subscription whose sessions you can use at either.">مدرّبون معتمدون من وزارة الرياضة، وفرعان في جدة، واشتراك واحد تستخدم رصيده في أي فرع.</p>
+        </div>
+        <div class="about-photo reveal"><img src="./assets/photos/academy-team.jpg" alt="لاعبو أكاديمية Golden Talent" loading="lazy"></div>
+      </div>
+      <div class="pillars">
+        <div class="pillar reveal">
+          <span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span>
+          <h3 data-ar="رؤيتنا" data-en="Our vision">رؤيتنا</h3>
+          <p data-ar="أن نصبح الأكاديمية المفضّلة للبالغين في المملكة، مع تعزيز الروح الرياضية والتواصل المجتمعي." data-en="To become the Kingdom's favourite academy for adults, while strengthening sportsmanship and community.">أن نصبح الأكاديمية المفضّلة للبالغين في المملكة، مع تعزيز الروح الرياضية والتواصل المجتمعي.</p>
+        </div>
+        <div class="pillar reveal">
+          <span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>
+          <h3 data-ar="رسالتنا" data-en="Our mission">رسالتنا</h3>
+          <p data-ar="نسعى لتوفير بيئة تشجّع على التطوّر المستمر، وتعزّز الثقة بالنفس، وتمكّن كل فرد من أن يعيش شغفه في كرة القدم، مهما كانت ظروفه أو عمره." data-en="We provide an environment that encourages continuous growth, builds self-confidence, and lets everyone live their passion for football, whatever their circumstances or age.">نسعى لتوفير بيئة تشجّع على التطوّر المستمر، وتعزّز الثقة بالنفس، وتمكّن كل فرد من أن يعيش شغفه في كرة القدم، مهما كانت ظروفه أو عمره.</p>
+        </div>
+        <div class="pillar reveal">
+          <span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg></span>
+          <h3 data-ar="هدفنا" data-en="Our goal">هدفنا</h3>
+          <p data-ar="تمكين كل مشترك من تطوير ذاته رياضياً، وزيادة عدد المشاركين، وخلق بيئة محفّزة وداعمة للجميع." data-en="Enable every member to develop as an athlete, grow the number of players, and create a motivating, supportive environment for everyone.">تمكين كل مشترك من تطوير ذاته رياضياً، وزيادة عدد المشاركين، وخلق بيئة محفّزة وداعمة للجميع.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -377,7 +435,7 @@
         </div>
         <div class="frow reveal">
           <span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.3.2 4 1.9 4.5 4.8"/></svg></span>
-          <div class="txt"><h3 data-ar="لمختلف الأعمار والمستويات" data-en="All ages and levels">لمختلف الأعمار والمستويات</h3><p data-ar="برامج تناسب المبتدئ والمتقدّم، بمجموعات متناغمة ومتجانسة ليتطوّر كل لاعب في مكانه الصحيح." data-en="Programs for beginners and advanced players alike, in well-matched groups so every player develops in the right place.">برامج تناسب المبتدئ والمتقدّم، بمجموعات متناغمة ومتجانسة ليتطوّر كل لاعب في مكانه الصحيح.</p></div>
+          <div class="txt"><h3 data-ar="لكل المستويات فوق 25 سنة" data-en="Every level, over 25">لكل المستويات فوق 25 سنة</h3><p data-ar="برامج تناسب المبتدئ والمتقدّم، بمجموعات متناغمة ومتجانسة ليتطوّر كل لاعب في مكانه الصحيح." data-en="Programs for beginners and advanced players alike, in well-matched groups so every player develops in the right place.">برامج تناسب المبتدئ والمتقدّم، بمجموعات متناغمة ومتجانسة ليتطوّر كل لاعب في مكانه الصحيح.</p></div>
           <span class="num">02</span>
         </div>
         <div class="frow reveal">
@@ -387,7 +445,7 @@
         </div>
         <div class="frow reveal">
           <span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M8 3v18M16 3v18M8 8h8M8 14h8"/></svg></span>
-          <div class="txt"><h3 data-ar="باقات مرنة وتجميد" data-en="Flexible plans & freeze">باقات مرنة وتجميد</h3><p data-ar="اشتراك شهري بحصص إضافية، مع إمكانية تجميد الاشتراك عند السفر أو الانشغال دون خسارة رصيدك." data-en="A monthly plan with bonus sessions, and you can freeze it while travelling or busy without losing your balance.">اشتراك شهري بحصص إضافية، مع إمكانية تجميد الاشتراك عند السفر أو الانشغال دون خسارة رصيدك.</p></div>
+          <div class="txt"><h3 data-ar="باقات مرنة وتجميد" data-en="Flexible plans & freeze">باقات مرنة وتجميد</h3><p data-ar="باقات شهر و3 و6 شهور ورصيد حصص تستخدمه في أي فرع، مع إمكانية تجميد الاشتراك عند السفر أو الانشغال دون خسارة رصيدك." data-en="1-, 3- and 6-month plans with a session balance you can use at any branch, and you can freeze it while travelling or busy without losing your balance.">باقات شهر و3 و6 شهور ورصيد حصص تستخدمه في أي فرع، مع إمكانية تجميد الاشتراك عند السفر أو الانشغال دون خسارة رصيدك.</p></div>
           <span class="num">04</span>
         </div>
       </div>
@@ -429,7 +487,7 @@
           <h3 data-ar="الباقة الشهرية" data-en="Monthly plan">الباقة الشهرية</h3>
           <div class="price"><b>420</b><span data-ar="ريال / شهر" data-en="SAR / month">ريال / شهر</span></div>
           <ul>
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="8 حصص + حصتان هدية" data-en="8 sessions + 2 bonus">8 حصص + حصتان هدية</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="8 حصص" data-en="8 sessions">8 حصص</span></li>
             <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="حجز وحضور من التطبيق" data-en="Book & check in from the app">حجز وحضور من التطبيق</span></li>
             <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="تجميد حتى يومين" data-en="Freeze up to 2 days">تجميد حتى يومين</span></li>
             <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="لوحة الترتيب والإنجازات" data-en="Leaderboard & achievements">لوحة الترتيب والإنجازات</span></li>
@@ -441,7 +499,7 @@
           <h3 data-ar="باقة 3 شهور" data-en="3-month plan">باقة 3 شهور</h3>
           <div class="price"><b>900</b><span data-ar="ريال" data-en="SAR">ريال</span></div>
           <ul>
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="24 حصة + 4 حصص هدية" data-en="24 sessions + 4 bonus">24 حصة + 4 حصص هدية</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="24 حصة" data-en="24 sessions">24 حصة</span></li>
             <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="حجز وحضور من التطبيق" data-en="Book & check in from the app">حجز وحضور من التطبيق</span></li>
             <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="تجميد حتى 4 أيام" data-en="Freeze up to 4 days">تجميد حتى 4 أيام</span></li>
             <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="لوحة الترتيب والإنجازات" data-en="Leaderboard & achievements">لوحة الترتيب والإنجازات</span></li>
@@ -452,7 +510,7 @@
           <h3 data-ar="باقة 6 شهور" data-en="6-month plan">باقة 6 شهور</h3>
           <div class="price"><b>1,750</b><span data-ar="ريال" data-en="SAR">ريال</span></div>
           <ul>
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="48 حصة + 6 حصص هدية" data-en="48 sessions + 6 bonus">48 حصة + 6 حصص هدية</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="48 حصة" data-en="48 sessions">48 حصة</span></li>
             <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="حجز وحضور من التطبيق" data-en="Book & check in from the app">حجز وحضور من التطبيق</span></li>
             <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="تجميد حتى 6 أيام" data-en="Freeze up to 6 days">تجميد حتى 6 أيام</span></li>
             <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="لوحة الترتيب والإنجازات" data-en="Leaderboard & achievements">لوحة الترتيب والإنجازات</span></li>
@@ -478,11 +536,11 @@
     <div class="wrap">
       <div class="sec-head reveal" style="margin-bottom:34px"><h2 class="display" style="font-size:clamp(26px,3.6vw,38px)" data-ar="من أرض الملعب" data-en="From the pitch">من أرض الملعب</h2></div>
       <div class="gal reveal">
-        <a href="https://www.instagram.com/gt_academy.sa/" target="_blank" rel="noopener" aria-label="Instagram"><img src="./assets/photos/stadium-night.jpg" alt=""></a>
-        <a href="https://www.instagram.com/gt_academy.sa/" target="_blank" rel="noopener" aria-label="Instagram"><img src="./assets/photos/ball-grass.jpg" alt=""></a>
-        <a href="https://www.instagram.com/gt_academy.sa/" target="_blank" rel="noopener" aria-label="Instagram"><img src="./assets/photos/kick.jpg" alt=""></a>
-        <a href="https://www.instagram.com/gt_academy.sa/" target="_blank" rel="noopener" aria-label="Instagram"><img src="./assets/photos/stadium-day.jpg" alt=""></a>
-        <a href="https://www.instagram.com/gt_academy.sa/" target="_blank" rel="noopener" aria-label="Instagram"><img src="./assets/photos/ball-foot.jpg" alt=""></a>
+        <a href="https://www.instagram.com/gt_academy.sa/" target="_blank" rel="noopener" aria-label="Instagram"><img src="./assets/photos/academy-action.jpg" alt="" loading="lazy"></a>
+        <a href="https://www.instagram.com/gt_academy.sa/" target="_blank" rel="noopener" aria-label="Instagram"><img src="./assets/photos/academy-players.jpg" alt="" loading="lazy"></a>
+        <a href="https://www.instagram.com/gt_academy.sa/" target="_blank" rel="noopener" aria-label="Instagram"><img src="./assets/photos/stadium-night.jpg" alt="" loading="lazy"></a>
+        <a href="https://www.instagram.com/gt_academy.sa/" target="_blank" rel="noopener" aria-label="Instagram"><img src="./assets/photos/kick.jpg" alt="" loading="lazy"></a>
+        <a href="https://www.instagram.com/gt_academy.sa/" target="_blank" rel="noopener" aria-label="Instagram"><img src="./assets/photos/ball-grass.jpg" alt="" loading="lazy"></a>
       </div>
     </div>
   </section>
@@ -495,6 +553,37 @@
         <div class="quote reveal"><div class="qm">”</div><p data-ar="المدرّبون على مستوى عالٍ، والمجموعات مقسّمة حسب المستوى فتحسّن أدائي من أول شهر. أخيراً أكاديمية تاخذ كرة القدم بجدّية." data-en="The coaches are top level, and groups are split by level, so my game improved from the first month. Finally, an academy that takes football seriously.">المدرّبون على مستوى عالٍ، والمجموعات مقسّمة حسب المستوى فتحسّن أدائي من أول شهر. أخيراً أكاديمية تاخذ كرة القدم بجدّية.</p><div class="who"><span class="av" data-ar="فـ" data-en="F">فـ</span><div><b data-ar="فيصل الشمري" data-en="Faisal Al-Shammari">فيصل الشمري</b><span data-ar="عضو منذ 2025" data-en="Member since 2025">عضو منذ 2025</span></div></div></div>
         <div class="quote reveal"><div class="qm">”</div><p data-ar="لوحة الترتيب سوّت أجواء حماسية بيننا. صرنا نحضر أكثر عشان نتصدّر." data-en="The leaderboard created real energy between us. We show up more just to top it.">لوحة الترتيب سوّت أجواء حماسية بيننا. صرنا نحضر أكثر عشان نتصدّر.</p><div class="who"><span class="av" data-ar="نـ" data-en="N">نـ</span><div><b data-ar="ناصر العتيبي" data-en="Nasser Al-Otaibi">ناصر العتيبي</b><span data-ar="عضو" data-en="Member">عضو</span></div></div></div>
         <div class="quote reveal"><div class="qm">”</div><p data-ar="التجميد أنقذني وقت السفر. رجعت ورصيدي كما هو بالضبط." data-en="Freeze saved me while travelling. I came back and my balance was exactly as I left it.">التجميد أنقذني وقت السفر. رجعت ورصيدي كما هو بالضبط.</p><div class="who"><span class="av" data-ar="خـ" data-en="K">خـ</span><div><b data-ar="خالد الزهراني" data-en="Khalid Al-Zahrani">خالد الزهراني</b><span data-ar="عضو" data-en="Member">عضو</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRANCHISE -->
+  <section class="sec" id="franchise">
+    <div class="wrap">
+      <div class="franchise reveal">
+        <div class="fr-grid">
+          <div>
+            <span class="eyebrow" data-ar="رخصة الامتياز" data-en="Franchise licence">رخصة الامتياز</span>
+            <h2 class="display" style="font-size:clamp(28px,3.8vw,42px)" data-ar="امتلك أكاديمية Golden Talent في منطقتك." data-en="Own a Golden Talent academy in your region.">امتلك أكاديمية Golden Talent في منطقتك.</h2>
+            <p class="lead" data-ar="نموذج تشغيل جاهز ومجرّب، وهوية معروفة، ودعم مستمر من المقر الرئيسي طوال فترة الرخصة." data-en="A proven, ready operating model, a known brand, and ongoing support from head office for the whole licence term.">نموذج تشغيل جاهز ومجرّب، وهوية معروفة، ودعم مستمر من المقر الرئيسي طوال فترة الرخصة.</p>
+            <div class="fr-price">
+              <div class="fr-kpi"><b dir="ltr">40,000</b><span data-ar="ريال · رسوم لمرة واحدة" data-en="SAR · one-time fee">ريال · رسوم لمرة واحدة</span></div>
+              <div class="fr-kpi"><b dir="ltr">14%</b><span data-ar="عمولة تشغيلية من الدخل" data-en="operating commission">عمولة تشغيلية من الدخل</span></div>
+              <div class="fr-kpi"><b>5</b><span data-ar="سنوات · مدة الرخصة" data-en="years · licence term">سنوات · مدة الرخصة</span></div>
+            </div>
+            <a class="btn btn-primary" href="https://wa.me/966546117412?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%B1%D8%AE%D8%B5%D8%A9%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D9%82%D9%88%D9%84%D8%AF%D9%86%20%D8%AA%D8%A7%D9%84%D9%86%D8%AA." target="_blank" rel="noopener" data-ar="استفسر عن الرخصة عبر واتساب" data-en="Ask about the licence on WhatsApp">استفسر عن الرخصة عبر واتساب</a>
+          </div>
+          <ul>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="امتياز حصري للمنطقة الشرقية يمنع المنافسة من نفس العلامة التجارية" data-en="Exclusive rights for the Eastern Province, with no competition from the same brand">امتياز حصري للمنطقة الشرقية يمنع المنافسة من نفس العلامة التجارية</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="رخصة معتمدة تمنحك حق العمل والتوسّع لمدة 5 سنوات" data-en="A certified licence to operate and expand for 5 years">رخصة معتمدة تمنحك حق العمل والتوسّع لمدة 5 سنوات</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="رسوم تُسدَّد لمرة واحدة دون أي تكاليف تأسيسية إضافية للرخصة لاحقاً" data-en="A one-time fee, with no further set-up costs for the licence later">رسوم تُسدَّد لمرة واحدة دون أي تكاليف تأسيسية إضافية للرخصة لاحقاً</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="تأهيل احترافي شامل: كورس تدريبي متكامل يضمن إتقان كافة جوانب العمل" data-en="Full professional onboarding: a complete course covering every part of the business">تأهيل احترافي شامل: كورس تدريبي متكامل يضمن إتقان كافة جوانب العمل</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="حلول تشغيلية متكاملة: آليات وأنظمة التشغيل المعتمدة لضمان سلاسة التنفيذ" data-en="Complete operating solutions: the proven processes and systems for smooth delivery">حلول تشغيلية متكاملة: آليات وأنظمة التشغيل المعتمدة لضمان سلاسة التنفيذ</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="دعم تسويقي وهوية بصرية جاهزة ومكتبة تصاميم احترافية" data-en="Marketing support, a ready visual identity and a professional design library">دعم تسويقي وهوية بصرية جاهزة ومكتبة تصاميم احترافية</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="حملات إعلانية مركزية تغطي كافة مناطق المملكة" data-en="Central ad campaigns covering every region of the Kingdom">حملات إعلانية مركزية تغطي كافة مناطق المملكة</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span data-ar="دعم فني واستشاري متواصل طوال فترة الرخصة" data-en="Continuous technical and advisory support for the whole licence term">دعم فني واستشاري متواصل طوال فترة الرخصة</span></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -518,7 +607,7 @@
     <div class="ft-top">
       <div class="ft-brand">
         <div class="ft-logo"><img src="./assets/crest.png" alt="Golden Talent"><b>Golden Talent</b></div>
-        <p class="ft-tag" data-ar="أكاديمية Golden Talent لكرة القدم في جدة. تدريب احترافي لمختلف الأعمار والمستويات." data-en="Golden Talent Football Academy in Jeddah. Professional training for all ages and levels.">أكاديمية Golden Talent لكرة القدم في جدة. تدريب احترافي لمختلف الأعمار والمستويات.</p>
+        <p class="ft-tag" data-ar="أكاديمية Golden Talent لكرة القدم في جدة. تجربة فريدة للاعبي كرة القدم فوق 25 سنة." data-en="Golden Talent Football Academy in Jeddah. A one-of-a-kind experience for footballers over 25.">أكاديمية Golden Talent لكرة القدم في جدة. تجربة فريدة للاعبي كرة القدم فوق 25 سنة.</p>
         <div class="ft-social">
           <a class="soc" href="https://www.instagram.com/gt_academy.sa/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.15" fill="currentColor" stroke="none"/></svg></a>
           <a class="soc" href="https://www.tiktok.com/@gt_academy.sa" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M15 4c.4 2.5 2 4.1 4.6 4.3v3c-1.8 0-3.4-.5-4.6-1.4V15a5.4 5.4 0 1 1-5.4-5.4c.3 0 .6 0 .9.1v3.1a2.4 2.4 0 1 0 1.7 2.3V4z"/></svg></a>
